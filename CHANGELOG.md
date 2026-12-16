@@ -3,6 +3,12 @@
 What changed in each release of Reckon. Installs update to the newest release; see
 [docs/deploy.md](docs/deploy.md#updates-and-versions).
 
+## Unreleased
+
+- Go 1.27.5 and golang.org/x/net 0.64.0 (with x/crypto 0.60.0, x/sync 0.25.0, x/sys
+  0.50.0 and x/text 0.44.0), which fix GO-2026-7037, GO-2026-7038, GO-2026-7039,
+  GO-2026-7049, GO-2026-7051 and GO-2026-7052.
+
 ## 0.1.1 (2026-11-17)
 
 - The worker image builds for armv7 (32-bit Raspberry Pi) again, so the release publishes
