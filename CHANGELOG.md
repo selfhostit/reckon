@@ -5,6 +5,8 @@ What changed in each release of Reckon. Installs update to the newest release; s
 
 ## Unreleased
 
+- github/codeql-action 4.39.7 in the security workflows, which fixes GHSA-r4rr-x8p7-qv2x.
+
 ## 0.1.2 (2026-12-16)
 
 - Images are built with the Go version in `backend/go.mod` (now 1.27.5) instead of the
