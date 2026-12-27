@@ -21,14 +21,14 @@
   class="grid w-full grid-cols-[52px_1fr_auto] items-center gap-3.5 rounded-2xl border-2 border-emerald-600 bg-white p-4 text-left dark:bg-zinc-900"
   onclick={() => nav.open({ name: 'lesson', family: 'mix' })}
 >
-  <span class="grid size-13 place-items-center rounded-2xl bg-emerald-600 text-white"
-    ><Icon name="mix" class="size-7" /></span
-  >
+  <span class="grid size-13 place-items-center rounded-2xl bg-emerald-600 text-white">
+    <Icon name="mix" class="size-7" />
+  </span>
   <span>
     <b>Mixed lesson</b>
-    <span class="block text-sm text-zinc-500 dark:text-zinc-400"
-      >All four kinds at your levels, like the real test.</span
-    >
+    <span class="block text-sm text-zinc-500 dark:text-zinc-400">
+      All four kinds at your levels, like the real test.
+    </span>
   </span>
   <Icon name="chev" class="size-5 text-zinc-400" />
 </button>

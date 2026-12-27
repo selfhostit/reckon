@@ -194,13 +194,14 @@
 
   <main class="flex-1 px-4 pb-80">
     <div class="mb-1.5 flex items-center gap-2">
-      <span class="badge bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
-        >{FAMILIES[item.family].short} · level {item.level}</span
-      >
+      <span class="badge bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+        {FAMILIES[item.family].short} · level {item.level}
+      </span>
       {#if isChallenge}<span
           class="badge bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
-          >Challenge</span
-        >{/if}
+        >
+          Challenge
+        </span>{/if}
     </div>
     <h1 class="mb-5 text-xl font-bold tracking-tight">{item.prompt}</h1>
 
@@ -233,11 +234,11 @@
           onclick={hint}
         >
           <Icon name="bulb" class="size-6 shrink-0 text-amber-500" />
-          <span class="flex flex-col leading-tight"
-            ><b>Hint</b><small class="hidden text-zinc-500 sm:block dark:text-zinc-400"
-              >How to think about it</small
-            ></span
-          >
+          <span class="flex flex-col leading-tight">
+            <b>Hint</b><small class="hidden text-zinc-500 sm:block dark:text-zinc-400">
+              How to think about it
+            </small>
+          </span>
         </button>
         <button
           class="flex items-center gap-3 rounded-xl border-2 px-3.5 py-3 text-left transition disabled:opacity-60 {sol
@@ -249,13 +250,13 @@
           <Icon name="route" class="size-6 shrink-0 text-blue-600 dark:text-blue-400" />
           <span class="flex flex-col leading-tight">
             <b>{!sol ? 'Show solution' : sol >= steps.length ? 'Solution shown' : 'Next step'}</b>
-            <small class="hidden text-zinc-500 sm:block dark:text-zinc-400"
-              >{!sol
+            <small class="hidden text-zinc-500 sm:block dark:text-zinc-400">
+              {!sol
                 ? 'Walk me through it'
                 : sol >= steps.length
                   ? 'Now try it yourself'
-                  : `Step ${sol + 1} of ${steps.length}`}</small
-            >
+                  : `Step ${sol + 1} of ${steps.length}`}
+            </small>
           </span>
         </button>
       </div>
@@ -312,19 +313,19 @@
         <h2 class="mb-3 flex items-center gap-2 font-bold">
           <Icon name="route" class="size-5 text-blue-600 dark:text-blue-400" />
           {phase === 'feedback' ? "Here's how it works" : "Let's solve it together"}
-          <span class="ml-auto text-xs font-normal text-zinc-500"
-            >{Math.min(sol, steps.length)} / {steps.length}</span
-          >
+          <span class="ml-auto text-xs font-normal text-zinc-500">
+            {Math.min(sol, steps.length)} / {steps.length}
+          </span>
         </h2>
         <Guide {steps} upto={sol} />
         {#if sol < steps.length}
           <div class="mt-3.5 flex flex-wrap items-center gap-2">
-            <button class="btn-help" onclick={nextStep}
-              >Next step <Icon name="chev" class="size-4" /></button
-            >
-            <button class="btn px-3 text-sm text-zinc-500" onclick={() => (sol = steps.length)}
-              >Show all steps</button
-            >
+            <button class="btn-help" onclick={nextStep}>
+              Next step <Icon name="chev" class="size-4" />
+            </button>
+            <button class="btn px-3 text-sm text-zinc-500" onclick={() => (sol = steps.length)}>
+              Show all steps
+            </button>
           </div>
         {:else if phase === 'ask'}
           <p
@@ -344,12 +345,12 @@
     >
       <div class="mx-auto flex max-w-2xl items-center gap-2.5 px-4 py-4">
         <AnswerInput bind:value={input} onsubmit={() => check()} autofocus={!sol} />
-        <button class="btn hidden px-3 text-zinc-500 sm:inline-flex" onclick={() => check(true)}
-          >Skip</button
-        >
-        <button class="btn-primary h-14" disabled={!validAnswer(input)} onclick={() => check()}
-          >Check</button
-        >
+        <button class="btn hidden px-3 text-zinc-500 sm:inline-flex" onclick={() => check(true)}>
+          Skip
+        </button>
+        <button class="btn-primary h-14" disabled={!validAnswer(input)} onclick={() => check()}>
+          Check
+        </button>
       </div>
     </div>
   {:else}
@@ -369,8 +370,10 @@
               ? 'bg-emerald-600'
               : state === 'help'
                 ? 'bg-blue-600'
-                : 'bg-red-600'}"><Icon name={last.correct ? 'check' : 'x'} class="size-5" /></span
+                : 'bg-red-600'}"
           >
+            <Icon name={last.correct ? 'check' : 'x'} class="size-5" />
+          </span>
           <div>
             <p
               class="text-lg font-extrabold {state === 'ok'
@@ -415,8 +418,10 @@
               : state === 'help'
                 ? 'btn-help'
                 : 'btn-bad'} flex-1"
-            onclick={next}>{saveError ? 'Try saving again' : 'Continue'}</button
+            onclick={next}
           >
+            {saveError ? 'Try saving again' : 'Continue'}
+          </button>
         </div>
       </div>
     </div>
@@ -444,8 +449,9 @@
         <button
           class="btn-bad"
           onclick={() => nav.tab(FAMILY_IDS.includes(family as never) ? 'practice' : 'today')}
-          >Leave</button
         >
+          Leave
+        </button>
       </div>
     </div>
   </div>

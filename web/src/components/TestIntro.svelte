@@ -29,13 +29,14 @@
         class="grid size-11 place-items-center rounded-xl {mode === id
           ? 'bg-brand-600 text-white'
           : 'bg-zinc-100 dark:bg-zinc-800'}"
-        ><Icon name={id === 'full' ? 'test' : 'bolt'} class="size-6" /></span
       >
-      <span
-        ><b class="block">{m.label}</b><span class="text-sm text-zinc-500 dark:text-zinc-400"
-          >{m.desc}</span
-        ></span
-      >
+        <Icon name={id === 'full' ? 'test' : 'bolt'} class="size-6" />
+      </span>
+      <span>
+        <b class="block">{m.label}</b><span class="text-sm text-zinc-500 dark:text-zinc-400">
+          {m.desc}
+        </span>
+      </span>
     </button>
   {/each}
 </div>
@@ -64,14 +65,16 @@
       >
         <span class="flex-1">
           <b>{t.mode === 'quick' ? 'Quick check' : 'Full mock test'}</b>
-          <small class="block text-zinc-500"
-            >{new Date(toMs(t.started)).toLocaleDateString()} · {t.result.correct}/{t.result
-              .answered} right</small
-          >
+          <small class="block text-zinc-500">
+            {new Date(toMs(t.started)).toLocaleDateString()} · {t.result.correct}/{t.result
+              .answered} right
+          </small>
         </span>
-        <span class="badge bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-          >Stanine {t.result.stanine}</span
+        <span
+          class="badge bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
         >
+          Stanine {t.result.stanine}
+        </span>
         <Icon name="chev" class="size-4 text-zinc-400" />
       </a>
     {/each}

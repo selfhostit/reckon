@@ -26,8 +26,9 @@
       <b>{f.name}</b>
       {#if recommended}<span
           class="badge bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
-          >Recommended</span
-        >{/if}
+        >
+          Recommended
+        </span>{/if}
     </span>
     <span class="block text-sm text-zinc-500 dark:text-zinc-400">{f.blurb}</span>
     <span class="mt-1.5 flex flex-wrap items-center gap-2.5">

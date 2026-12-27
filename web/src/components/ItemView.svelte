@@ -61,8 +61,9 @@
             class="translate-x-1/2 {d === null
               ? 'text-zinc-400'
               : 'text-blue-600 dark:text-blue-400'}"
-            >{d === null ? '?' : (d >= 0 ? '+' : '−') + Math.abs(d)}</span
           >
+            {d === null ? '?' : (d >= 0 ? '+' : '−') + Math.abs(d)}
+          </span>
         {/each}
         <span></span>
       </div>
@@ -139,8 +140,9 @@
             font-size="17"
             font-weight="600"
             fill={missing ? col : 'var(--ink)'}
-            >{missing ? (reveal ? fmt(reveal.answer) : '?') : fmt(c)}</text
           >
+            {missing ? (reveal ? fmt(reveal.answer) : '?') : fmt(c)}
+          </text>
         {/each}
         {#if f.centre === null}
           {@const col = reveal ? colors[reveal.state] : 'var(--ok)'}
@@ -155,9 +157,9 @@
             stroke-width="2.5"
             stroke-dasharray={reveal ? undefined : '4 3'}
           />
-          <text x="80" y="97" text-anchor="middle" font-size="22" font-weight="600" fill={col}
-            >{reveal ? fmt(reveal.answer) : '?'}</text
-          >
+          <text x="80" y="97" text-anchor="middle" font-size="22" font-weight="600" fill={col}>
+            {reveal ? fmt(reveal.answer) : '?'}
+          </text>
         {:else}
           <text
             x="80"
@@ -165,8 +167,10 @@
             text-anchor="middle"
             font-size="24"
             font-weight="600"
-            fill={hl.has(B + 3) ? 'var(--help)' : 'var(--ink)'}>{fmt(f.centre)}</text
+            fill={hl.has(B + 3) ? 'var(--help)' : 'var(--ink)'}
           >
+            {fmt(f.centre)}
+          </text>
         {/if}
       </svg>
     {/each}
@@ -176,9 +180,9 @@
     {#each v.pairs as [x, y], k (k)}
       <div class="grid grid-cols-[clamp(54px,14vw,70px)_44px_clamp(54px,14vw,70px)] items-center">
         {@render box(x, k * 2)}
-        <span class="grid place-items-center text-zinc-400"
-          ><Icon name="arrow" class="h-5 w-8" /></span
-        >
+        <span class="grid place-items-center text-zinc-400">
+          <Icon name="arrow" class="h-5 w-8" />
+        </span>
         {@render box(y, k * 2 + 1)}
       </div>
     {/each}

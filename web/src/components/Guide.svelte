@@ -33,8 +33,9 @@
             {#each s.lines as line (line)}
               <span
                 class="rounded-lg bg-zinc-100 px-2.5 py-0.5 font-semibold tabular-nums dark:bg-zinc-800"
-                >{line}</span
               >
+                {line}
+              </span>
             {/each}
           </div>
         {/if}
