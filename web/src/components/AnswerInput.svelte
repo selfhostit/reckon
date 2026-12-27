@@ -49,6 +49,8 @@
     onclick={() => {
       value = value.startsWith('-') ? value.slice(1) : '-' + value;
       input?.focus();
-    }}>±</button
+    }}
   >
+    ±
+  </button>
 </div>

@@ -71,10 +71,11 @@
         class="choice items-center {practice.progress.daily_goal === g ? 'chosen' : ''}"
         aria-pressed={practice.progress.daily_goal === g}
         onclick={() => setGoal(g)}
-        ><b>{g} XP</b><small class="text-zinc-500"
-          >{g === 20 ? 'Casual' : g === 50 ? 'Regular' : 'Serious'}</small
-        ></button
       >
+        <b>{g} XP</b><small class="text-zinc-500">
+          {g === 20 ? 'Casual' : g === 50 ? 'Regular' : 'Serious'}
+        </small>
+      </button>
     {/each}
   </div>
 </section>
@@ -83,9 +84,9 @@
   <label class="flex-row items-center justify-between gap-4 text-base font-normal">
     <span>
       <b class="block">Evening reminder</b>
-      <span class="text-sm text-zinc-500 dark:text-zinc-400"
-        >At 19:00, if you haven't practised yet and your streak would break.</span
-      >
+      <span class="text-sm text-zinc-500 dark:text-zinc-400">
+        At 19:00, if you haven't practised yet and your streak would break.
+      </span>
     </span>
     <input
       type="checkbox"
@@ -122,14 +123,16 @@
     never leaves this server.
   </p>
   <div class="flex flex-wrap gap-2">
-    <button class="btn-secondary px-3 py-2 text-sm" disabled={busy} onclick={download}
-      >Download it</button
-    >
+    <button class="btn-secondary px-3 py-2 text-sm" disabled={busy} onclick={download}>
+      Download it
+    </button>
     <button
       class="btn-secondary px-3 py-2 text-sm text-red-600 dark:text-red-400"
       disabled={busy}
-      onclick={() => (confirmReset = true)}>Start again</button
+      onclick={() => (confirmReset = true)}
     >
+      Start again
+    </button>
   </div>
   {#if confirmReset}
     <div
@@ -142,12 +145,12 @@
         can't be undone.
       </p>
       <div class="mt-3 flex gap-2">
-        <button class="btn-bad px-3 py-2 text-sm" disabled={busy} onclick={reset}
-          >Delete everything</button
-        >
-        <button class="btn-secondary px-3 py-2 text-sm" onclick={() => (confirmReset = false)}
-          >Cancel</button
-        >
+        <button class="btn-bad px-3 py-2 text-sm" disabled={busy} onclick={reset}>
+          Delete everything
+        </button>
+        <button class="btn-secondary px-3 py-2 text-sm" onclick={() => (confirmReset = false)}>
+          Cancel
+        </button>
       </div>
     </div>
   {/if}

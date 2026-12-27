@@ -92,17 +92,17 @@
       {/if}
       <div class="mt-5 flex flex-wrap justify-center gap-2 text-left">
         <div class="kpi">
-          <b class="text-blue-600 dark:text-blue-400">+{r.xp ?? 0}</b><span
-            >XP{r.bonus ? ' with a perfect bonus' : ''}</span
-          >
+          <b class="text-blue-600 dark:text-blue-400">+{r.xp ?? 0}</b><span>
+            XP{r.bonus ? ' with a perfect bonus' : ''}
+          </span>
         </div>
         <div class="kpi">
           <b>{Math.round((r.correct / r.answered) * 100)}%</b><span>on your own</span>
         </div>
         {#if r.helped}<div class="kpi">
-            <b class="text-blue-600 dark:text-blue-400">{r.helped}</b><span
-              >with the walkthrough</span
-            >
+            <b class="text-blue-600 dark:text-blue-400">{r.helped}</b><span>
+              with the walkthrough
+            </span>
           </div>{/if}
         <div class="kpi"><b>{secs(avg)}</b><span>per question</span></div>
       </div>
@@ -110,11 +110,12 @@
         <button
           class="btn-primary"
           onclick={() => nav.open({ name: 'lesson', family: s.family || 'mix' })}
-          ><Icon name="play" fill class="size-4" />Next lesson</button
         >
-        <button class="btn-secondary" onclick={() => nav.tab(`review-${s.id}`)}
-          >Review answers</button
-        >
+          <Icon name="play" fill class="size-4" />Next lesson
+        </button>
+        <button class="btn-secondary" onclick={() => nav.tab(`review-${s.id}`)}>
+          Review answers
+        </button>
         <button class="btn text-zinc-500" onclick={() => nav.tab('today')}>Done</button>
       </div>
     </section>
@@ -124,9 +125,9 @@
       <div class="mt-2 flex flex-wrap items-end justify-between gap-5">
         <div>
           <div class="flex items-end gap-3">
-            <span class="text-6xl leading-none font-bold tracking-tighter tabular-nums"
-              >{r.stanine}</span
-            >
+            <span class="text-6xl leading-none font-bold tracking-tighter tabular-nums">
+              {r.stanine}
+            </span>
             <div class="pb-1">
               <b>Stanine</b>
               <p class="text-sm text-zinc-500 dark:text-zinc-400">
@@ -142,8 +143,9 @@
                 : d < 0
                   ? 'bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300'
                   : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'}"
-              >{d > 0 ? `▲ +${d}` : d < 0 ? `▼ ${d}` : 'No change'} since your last test</span
             >
+              {d > 0 ? `▲ +${d}` : d < 0 ? `▼ ${d}` : 'No change'} since your last test
+            </span>
           {/if}
         </div>
         <div class="w-full max-w-xs"><Stanine value={r.stanine} lo={r.lo} hi={r.hi} /></div>
@@ -172,15 +174,15 @@
             class="grid grid-cols-[88px_1fr_64px] items-center gap-3 border-t border-zinc-100 py-2 first:border-0 dark:border-zinc-800"
           >
             <span class="font-semibold">{FAMILIES[x.f].short}</span>
-            <span class="h-2.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800"
-              ><i
+            <span class="h-2.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+              <i
                 class="block h-full rounded-full bg-emerald-600"
                 style="width: {(x.right / x.n) * 100}%"
-              ></i></span
-            >
-            <span class="text-right text-sm tabular-nums"
-              >{x.right}/{x.n}<small class="block text-zinc-500">{secs(x.ms)}</small></span
-            >
+              ></i>
+            </span>
+            <span class="text-right text-sm tabular-nums">
+              {x.right}/{x.n}<small class="block text-zinc-500">{secs(x.ms)}</small>
+            </span>
           </div>
         {/each}
       </section>
@@ -189,38 +191,38 @@
         <ul class="flex flex-col gap-2 text-[15px]">
           {#if weakest && weakest.right / weakest.n < 0.6}
             <li class="flex gap-2">
-              <Icon name="check" class="mt-1 size-4 shrink-0 text-emerald-600" /><span
-                >Practise <b>{FAMILIES[weakest.f].name.toLowerCase()}</b>: your lowest score this
-                time.</span
-              >
+              <Icon name="check" class="mt-1 size-4 shrink-0 text-emerald-600" /><span>
+                Practise <b>{FAMILIES[weakest.f].name.toLowerCase()}</b>: your lowest score this
+                time.
+              </span>
             </li>
           {/if}
           <li class="flex gap-2">
             <Icon name="check" class="mt-1 size-4 shrink-0 text-emerald-600" />
-            <span
-              >{avg > 120_000
+            <span>
+              {avg > 120_000
                 ? 'You averaged over 2 minutes a question. Practise guessing and moving on after about 90 seconds.'
-                : 'Your pace is good: keep it under 2 minutes a question.'}</span
-            >
+                : 'Your pace is good: keep it under 2 minutes a question.'}
+            </span>
           </li>
           {#if r.bumped}<li class="flex gap-2">
-              <Icon name="check" class="mt-1 size-4 shrink-0 text-emerald-600" /><span
-                >Your practice levels went up to match this result.</span
-              >
+              <Icon name="check" class="mt-1 size-4 shrink-0 text-emerald-600" /><span>
+                Your practice levels went up to match this result.
+              </span>
             </li>{/if}
           <li class="flex gap-2">
-            <Icon name="check" class="mt-1 size-4 shrink-0 text-emerald-600" /><span
-              >Retake it in a few days: scores move about one stanine between sittings.</span
-            >
+            <Icon name="check" class="mt-1 size-4 shrink-0 text-emerald-600" /><span>
+              Retake it in a few days: scores move about one stanine between sittings.
+            </span>
           </li>
         </ul>
       </section>
     </div>
 
     <div class="flex flex-wrap gap-2">
-      <button class="btn-primary" onclick={() => nav.tab(`review-${s.id}`)}
-        >Review every question</button
-      >
+      <button class="btn-primary" onclick={() => nav.tab(`review-${s.id}`)}>
+        Review every question
+      </button>
       {#if weakest}
         <button
           class="btn-secondary"

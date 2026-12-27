@@ -113,8 +113,10 @@
       3 * 60_000
         ? 'border-red-400 text-red-600 dark:text-red-400'
         : 'border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900'}"
-      aria-label="Time left">{mmss(left)}</span
+      aria-label="Time left"
     >
+      {mmss(left)}
+    </span>
   </header>
 
   <main class="flex-1 px-4 pb-40">
@@ -122,8 +124,9 @@
       <span class="eyebrow">Question {answers.length + 1} of {n}</span>
       <span
         class="ml-auto text-xs tabular-nums {onThis > 120_000 ? 'text-amber-600' : 'text-zinc-500'}"
-        >this question {mmss(onThis)}</span
       >
+        this question {mmss(onThis)}
+      </span>
     </div>
     <h1 class="mb-5 text-xl font-bold tracking-tight">{item.prompt}</h1>
     <section class="card flex justify-center overflow-x-auto px-2 py-7">
@@ -148,13 +151,17 @@
       <button
         class="btn hidden px-3 text-zinc-500 sm:inline-flex"
         disabled={finishing}
-        onclick={() => answer(true)}>Skip</button
+        onclick={() => answer(true)}
       >
+        Skip
+      </button>
       <button
         class="btn-primary h-14"
         disabled={!validAnswer(input) || finishing}
-        onclick={() => answer()}>Next</button
+        onclick={() => answer()}
       >
+        Next
+      </button>
     </div>
   </div>
 </div>
@@ -188,8 +195,10 @@
             confirmEnd = false;
             if (answers.length) finish(false);
             else nav.tab('test');
-          }}>End test</button
+          }}
         >
+          End test
+        </button>
       </div>
     </div>
   </div>

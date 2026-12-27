@@ -69,14 +69,17 @@
             ? 'bg-emerald-600'
             : state === 'help'
               ? 'bg-blue-600'
-              : 'bg-red-600'}"><Icon name={a.correct ? 'check' : 'x'} class="size-4" /></span
+              : 'bg-red-600'}"
         >
+          <Icon name={a.correct ? 'check' : 'x'} class="size-4" />
+        </span>
         <span>
           <b>Q{i + 1} · {FAMILIES[a.item.family].short}</b>
           <small class="text-zinc-500">level {a.item.level}</small>
           <small class="block text-zinc-500">
-            Your answer: <b class="tabular-nums">{a.given === null ? 'skipped' : fmt(a.given)}</b
-            >{#if !a.correct}
+            Your answer: <b class="tabular-nums">
+              {a.given === null ? 'skipped' : fmt(a.given)}
+            </b>{#if !a.correct}
               · right answer: <b class="tabular-nums">{fmt(a.item.answer)}</b>{/if}{a.solved
               ? ' · solved with the walkthrough'
               : a.hinted

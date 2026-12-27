@@ -39,12 +39,16 @@
       class="flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-sm font-bold dark:border-zinc-800 dark:bg-zinc-900 {days
         ? 'text-amber-500'
         : 'text-zinc-400'}"
-      title="Days in a row"><Icon name="flame" fill class="size-4" />{days}</span
+      title="Days in a row"
     >
+      <Icon name="flame" fill class="size-4" />{days}
+    </span>
     <span
       class="flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-sm font-bold text-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-blue-400"
-      title="All your XP"><Icon name="bolt" fill class="size-4" />{p.xp}</span
+      title="All your XP"
     >
+      <Icon name="bolt" fill class="size-4" />{p.xp}
+    </span>
   </div>
 </header>
 
@@ -60,9 +64,9 @@
       scale the reports use.
     </p>
     <div class="mt-4 flex flex-wrap gap-2">
-      <button class="btn-primary" onclick={() => nav.open({ name: 'lesson', family: 'series' })}
-        ><Icon name="play" fill class="size-4" />Start with number series</button
-      >
+      <button class="btn-primary" onclick={() => nav.open({ name: 'lesson', family: 'series' })}>
+        <Icon name="play" fill class="size-4" />Start with number series
+      </button>
       <button class="btn-secondary" onclick={() => nav.tab('test')}>Find my level first</button>
     </div>
   </section>
@@ -92,9 +96,9 @@
     </svg>
     <div class="absolute inset-0 grid place-items-center text-center leading-tight">
       <div>
-        <b class="text-xl tabular-nums">{today}</b><small class="block text-xs text-zinc-500"
-          >/ {goal} XP</small
-        >
+        <b class="text-xl tabular-nums">{today}</b><small class="block text-xs text-zinc-500">
+          / {goal} XP
+        </small>
       </div>
     </div>
   </div>
@@ -121,9 +125,9 @@
   <section class="card">
     <div class="mb-3 flex items-baseline justify-between">
       <span class="eyebrow">Your level</span>
-      {#if last}<span class="text-xs text-zinc-500"
-          >{new Date(toMs(last.started)).toLocaleDateString()}</span
-        >{/if}
+      {#if last}<span class="text-xs text-zinc-500">
+          {new Date(toMs(last.started)).toLocaleDateString()}
+        </span>{/if}
     </div>
     <Stanine value={last?.result.stanine ?? 0} lo={last?.result.lo} hi={last?.result.hi} />
     <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400">

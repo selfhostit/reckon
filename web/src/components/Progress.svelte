@@ -104,9 +104,9 @@
   <div class="kpi"><b>{tests.at(-1)?.result.stanine ?? '–'}</b><span>latest stanine</span></div>
   <div class="kpi"><b>{best || '–'}</b><span>best stanine</span></div>
   <div class="kpi">
-    <b>{answered ? Math.round((right / answered) * 100) + '%' : '–'}</b><span
-      >right on your own</span
-    >
+    <b>{answered ? Math.round((right / answered) * 100) + '%' : '–'}</b><span>
+      right on your own
+    </span>
   </div>
   <div class="kpi"><b>{streak(p.days)}</b><span>days in a row</span></div>
   <div class="kpi"><b>{p.xp}</b><span>XP</span></div>
@@ -133,9 +133,9 @@
             y2={y(v)}
             class="stroke-zinc-200 dark:stroke-zinc-800"
           />
-          <text x={L - 10} y={y(v) + 4} text-anchor="end" class="fill-zinc-400 text-[12px]"
-            >{v}</text
-          >
+          <text x={L - 10} y={y(v) + 4} text-anchor="end" class="fill-zinc-400 text-[12px]">
+            {v}
+          </text>
         {/each}
         {#if band}<path d={band} class="fill-emerald-500/15" />{/if}
         {#if tests.length > 1}<path
@@ -170,8 +170,10 @@
               x={x(i, tests.length)}
               y={H - 6}
               text-anchor="middle"
-              class="fill-zinc-400 text-[12px]">#{i + 1}</text
+              class="fill-zinc-400 text-[12px]"
             >
+              #{i + 1}
+            </text>
           {/if}
         {/each}
       </svg>
@@ -190,9 +192,9 @@
     </div>
   {:else}
     <p class="py-6 text-center text-zinc-500">
-      No mock tests yet. <a class="text-brand-600 underline dark:text-brand-400" href="#test"
-        >Take your first one.</a
-      >
+      No mock tests yet. <a class="text-brand-600 underline dark:text-brand-400" href="#test">
+        Take your first one.
+      </a>
     </p>
   {/if}
 </section>
@@ -207,20 +209,20 @@
       <div
         class="grid grid-cols-[96px_1fr_64px] items-center gap-3 border-t border-zinc-100 py-2 first-of-type:border-0 dark:border-zinc-800"
       >
-        <span
-          ><b class="block">{FAMILIES[f].short}</b><small class="text-zinc-500"
-            >Level {p.skills[f].level}</small
-          ></span
-        >
-        <span class="h-2.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800"
-          ><i class="block h-full rounded-full bg-emerald-600" style="width: {(st.acc ?? 0) * 100}%"
-          ></i></span
-        >
-        <span class="text-right text-sm tabular-nums"
-          >{st.n ? Math.round(st.acc! * 100) + '%' : '–'}<small class="block text-zinc-500"
-            >{st.n ? secs(st.avgMs!) : ''}</small
-          ></span
-        >
+        <span>
+          <b class="block">{FAMILIES[f].short}</b><small class="text-zinc-500">
+            Level {p.skills[f].level}
+          </small>
+        </span>
+        <span class="h-2.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+          <i class="block h-full rounded-full bg-emerald-600" style="width: {(st.acc ?? 0) * 100}%"
+          ></i>
+        </span>
+        <span class="text-right text-sm tabular-nums">
+          {st.n ? Math.round(st.acc! * 100) + '%' : '–'}<small class="block text-zinc-500">
+            {st.n ? secs(st.avgMs!) : ''}
+          </small>
+        </span>
       </div>
     {/each}
   </section>
@@ -234,17 +236,17 @@
     </div>
     <div class="mt-2.5 flex items-center justify-between text-xs text-zinc-500">
       <span>Last 4 weeks</span>
-      <span class="flex items-center gap-1"
-        >Less {#each heat as h (h)}<i class="size-3 rounded-sm {h}"></i>{/each} More</span
-      >
+      <span class="flex items-center gap-1">
+        Less {#each heat as h (h)}<i class="size-3 rounded-sm {h}"></i>{/each} More
+      </span>
     </div>
   </section>
 </div>
 
 <h2 class="mt-2 flex items-baseline justify-between text-lg font-bold">
-  History <small class="text-xs font-normal text-zinc-500"
-    >{sessions.length} session{sessions.length === 1 ? '' : 's'}</small
-  >
+  History <small class="text-xs font-normal text-zinc-500">
+    {sessions.length} session{sessions.length === 1 ? '' : 's'}
+  </small>
 </h2>
 {#if sessions.length}
   <section class="card divide-y divide-zinc-100 p-0 dark:divide-zinc-800">
@@ -257,29 +259,31 @@
           class="grid size-9 shrink-0 place-items-center rounded-xl {s.kind === 'test'
             ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
             : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800'}"
-          ><Icon
+        >
+          <Icon
             name={s.kind === 'test' ? 'test' : s.family === 'mix' ? 'mix' : (s.family as 'series')}
             class="size-4.5"
-          /></span
-        >
+          />
+        </span>
         <span class="min-w-0 flex-1">
           <b class="block truncate">{title(s)}</b>
-          <small class="text-zinc-500"
-            >{new Date(toMs(s.started)).toLocaleDateString(undefined, {
+          <small class="text-zinc-500">
+            {new Date(toMs(s.started)).toLocaleDateString(undefined, {
               day: 'numeric',
               month: 'short',
-            })} · {mmss(toMs(s.ended) - toMs(s.started))}</small
-          >
+            })} · {mmss(toMs(s.ended) - toMs(s.started))}
+          </small>
         </span>
         {#if s.kind === 'test'}
           <span
             class="badge bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-            >Stanine {s.result.stanine}</span
           >
+            Stanine {s.result.stanine}
+          </span>
         {:else}
-          <span class="text-sm text-zinc-500 tabular-nums"
-            >{s.result.correct}/{s.result.answered}</span
-          >
+          <span class="text-sm text-zinc-500 tabular-nums">
+            {s.result.correct}/{s.result.answered}
+          </span>
         {/if}
         <Icon name="chev" class="size-4 text-zinc-400" />
       </a>
