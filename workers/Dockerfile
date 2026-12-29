@@ -7,7 +7,7 @@
 # uv only runs on the build machine; its image has no armv7 build, so it is taken
 # for the build platform instead of each target one.
 FROM --platform=$BUILDPLATFORM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
-FROM --platform=$BUILDPLATFORM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS build
+FROM --platform=$BUILDPLATFORM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS build
 COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /src
 COPY pyproject.toml uv.lock README.md ./
@@ -16,7 +16,7 @@ RUN uv export --locked --no-dev --no-emit-project -o requirements.txt \
     && uv build --wheel -o dist
 
 # --- runtime ---
-FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS runtime
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS runtime
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 # Take Debian's security fixes now rather than waiting for the base image to be rebuilt.
 RUN apt-get update \
